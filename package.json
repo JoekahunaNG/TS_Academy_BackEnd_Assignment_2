@@ -1,0 +1,47 @@
+{
+  "name": "ts_academy_backend_assignment_2",
+  "version": "1.0.0",
+  "description": "Backend Engineering Assignment – Digital Banking System Assignment You have recently been employed as a Backend Engineer at a startup bank (the name will be assigned by NibssByPhoenix). As the sole backend engineer, you are responsible for designing and building the core backend system of the bank.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoekahunaNG/TS_Academy_BackEnd_Assignment_2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JoekahunaNG/TS_Academy_BackEnd_Assignment_2/issues"
+  },
+  "homepage": "https://github.com/JoekahunaNG/TS_Academy_BackEnd_Assignment_2#readme",
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@types/swagger-ui-express": "^4.1.8",
+    "axios": "^1.16.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^14.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.9.1",
+    "@types/uuid": "^10.0.0",
+    "prisma": "^5.22.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id              Int           @id @default(autoincrement())
+  email           String        @unique
+  passwordHash    String
+  bvnOrNin        String        @unique
+  isVerified      Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  accounts        Account[]
+}
+
+model Account {
+  id              Int           @id @default(autoincrement())
+  userId          Int           @unique // 1 account max per user
+  accountNumber   String        @unique
+  balance         Float         @default(15000)
+  createdAt       DateTime      @default(now())
+  user            User          @relation(fields: [userId], references: [id])
+  
+  sentTransactions     Transaction[] @relation("SenderAccount")
+  receivedTransactions Transaction[] @relation("ReceiverAccount")
+}
+
+model Transaction {
+  id                  Int       @id @default(autoincrement())
+  reference           String    @unique
+  senderAccountId     Int?      // Nullable for inter-bank incoming? Or we handle it differently.
+  receiverAccountId   Int?
+  amount              Float
+  type                String    // INTRA, INTER
+  status              String    // PENDING, SUCCESS, FAILED
+  createdAt           DateTime  @default(now())
+
+  senderAccount       Account?  @relation("SenderAccount", fields: [senderAccountId], references: [id])
+  receiverAccount     Account?  @relation("ReceiverAccount", fields: [receiverAccountId], references: [id])
+}
